@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>비교 시안 | BezzeccA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Archivo:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--serif:'Fraunces','Noto Serif KR',Georgia,serif;--sans:'Archivo','Noto Sans KR',system-ui,sans-serif;--paper:#f4f4f1;--ink:#161916;--ink2:#474c47;--muted:#7a7f79;--line:#d6d9d4;--olive:#2d4535;--olive2:#3f5c49;--leaf:#8fb33a;--dark:#2a2624;--grey:#9aa09a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header.pg{padding:48px 0 8px}
+header.pg h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.2rem);margin:0}
+header.pg p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.draft{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.dl{display:flex;gap:12px;align-items:baseline;margin-bottom:22px}
+.dl b{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--olive)}
+.dl span{color:var(--ink2);font-size:.95rem}
+.us{color:var(--olive)} .ot{color:var(--grey)}
+
+/* 1. split photo duel */
+.d1{display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:6px;overflow:hidden;min-height:400px}
+.d1 .side{position:relative;padding:34px 34px 30px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.d1 .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.d1 .side::after{content:"";position:absolute;inset:0;z-index:1}
+.d1 .a::after{background:linear-gradient(0deg,rgba(20,40,26,.92) 0%,rgba(20,40,26,.55) 55%,rgba(20,40,26,.15) 100%)}
+.d1 .b::after{background:linear-gradient(0deg,rgba(25,23,22,.92) 0%,rgba(25,23,22,.65) 55%,rgba(25,23,22,.3) 100%)}
+.d1 .b img{filter:grayscale(.6) brightness(.85)}
+.d1 .side>*:not(img){position:relative;z-index:2}
+.d1 h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 14px;line-height:1.2}
+.d1 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.92rem}
+.d1 li b{display:inline-block;width:4.6em;font-weight:600;opacity:.7;font-size:.8rem}
+.d1 .b li{opacity:.85}
+.d1 .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:64px;height:64px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;font-style:italic}
+
+/* 2. big number strip */
+.d2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.d2 .c{padding:22px 20px 6px}
+.d2 .c+.c{border-left:1px solid var(--line)}
+.d2 .c:first-child{padding-left:0}
+.d2 .k{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.d2 .n{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;color:var(--olive);margin:12px 0 4px}
+.d2 .t{font-size:.86rem;font-weight:600;color:var(--olive)}
+.d2 .o{margin-top:14px;display:flex;align-items:baseline;gap:8px;color:var(--grey)}
+.d2 .o i{font-style:normal;font-family:var(--serif);font-size:1.35rem}
+.d2 .o span{font-size:.8rem}
+.d2-lg{display:flex;gap:22px;margin-bottom:14px;font-size:.82rem;font-weight:600}
+.d2-lg span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:7px;vertical-align:middle;background:currentColor}
+
+/* 3. one ripeness line */
+.d3{position:relative;padding:118px 0 120px}
+.d3 .bar{height:18px;border-radius:9px;background:linear-gradient(90deg,#a7c947 0%,#7d9b31 30%,#6b5a35 65%,#2a2624 100%)}
+.d3 .pin{position:absolute;width:min(46%,420px)}
+.d3 .pin.a{left:0;top:0}
+.d3 .pin.b{right:0;bottom:0;text-align:right}
+.d3 .pin h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:0 0 6px}
+.d3 .pin p{margin:0;font-size:.9rem;color:var(--ink2)}
+.d3 .pin.b p{color:var(--muted)}
+.d3 .dot{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff}
+.d3 .dot.a{left:10%;box-shadow:0 0 0 4px var(--olive)}
+.d3 .dot.b{left:88%;box-shadow:0 0 0 4px var(--grey)}
+.d3 .ends{display:flex;justify-content:space-between;margin-top:10px;font-size:.76rem;color:var(--muted)}
+.d3 .stem{position:absolute;width:1px;background:currentColor}
+.d3 .stem.a{left:10%;top:62px;height:44px;color:var(--olive)}
+.d3 .stem.b{left:88%;bottom:62px;height:44px;color:var(--grey)}
+
+/* 4. switch */
+.d4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.d4 .ph{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.d4 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.d4 .ph img.b{opacity:0;filter:grayscale(.6) brightness(.85)}
+.d4.on-b .ph img.a{opacity:0}.d4.on-b .ph img.b{opacity:1}
+.d4 .sw{display:inline-flex;border-bottom:1px solid var(--line);margin-bottom:20px}
+.d4 .sw button{appearance:none;border:0;background:none;font:600 .95rem var(--sans);padding:10px 2px;margin-right:24px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.d4 .sw button[aria-pressed="true"]{color:var(--olive);border-bottom-color:var(--olive)}
+.d4.on-b .sw button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--grey)}
+.d4 dl{margin:0;display:grid;grid-template-columns:6em 1fr;row-gap:12px}
+.d4 dt{font-size:.8rem;font-weight:700;color:var(--muted);padding-top:3px}
+.d4 dd{margin:0;font-family:var(--serif);font-size:1.15rem;color:var(--olive)}
+.d4.on-b dd{color:var(--ink2)}
+.d4 .hint{margin-top:16px;font-size:.8rem;color:var(--muted)}
+
+/* 5. statement */
+.d5 q{display:block;quotes:none;font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.5;max-width:30em}
+.d5 q em{font-style:normal;color:var(--olive);border-bottom:2px solid var(--leaf)}
+.d5 q s{text-decoration:none;color:var(--grey)}
+.d5 .row{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.d5 .row b{color:var(--olive);font-weight:600;margin-right:6px}
+
+@media(max-width:760px){
+ .d1{grid-template-columns:1fr;min-height:0}
+ .d1 .side{min-height:300px;padding:26px 22px 24px}
+ .d1 .vs{top:300px}
+ .d2{grid-template-columns:1fr 1fr}
+ .d2 .c:nth-child(3){border-left:0;padding-left:0}
+ .d2 .c:nth-child(n+3){border-top:1px solid var(--line)}
+ .d3{padding:150px 0 150px}
+ .d3 .pin{width:100%}
+ .d3 .stem.a{top:100px;height:38px}.d3 .stem.b{bottom:100px;height:38px}
+ .d4{grid-template-columns:1fr}
+ .d4 dl{grid-template-columns:5em 1fr}
+}
+</style>
+</head>
+<body>
+<header class="pg wrap">
+<h1>토스카나 vs 남부 이탈리아 오일 · 비교 시안</h1>
+<p>제품 특징 페이지의 비교 부분만 따로 모은 시안이에요. 사이트에는 아직 넣지 않았어요.</p>
+</header>
+
+<section class="draft wrap">
+<div class="dl"><b>1</b><span>사진 두 장을 반씩 맞대고 가운데 vs. 초록 쪽이 베제카, 어두운 쪽이 남부 오일</span></div>
+<div class="d1">
+ <div class="side a"><img src="img/fresh.webp" alt=""><h3>BezzeccA · 토스카나</h3><ul><li><b>생산 비중</b>이탈리아 엑스트라 버진의 5% 미만</li><li><b>수확</b>10월, 초록빛일 때 손으로</li><li><b>올리브</b>초록 올리브 90% 이상, 오일 약 10%</li><li><b>맛과 향</b>풋사과·허브, 쌉싸름하고 알싸한 끝맛</li></ul></div>
+ <div class="side b"><img src="img/rg_olive.webp" alt=""><h3>일반적인 남부 이탈리아 오일</h3><ul><li><b>생산 비중</b>80% 이상 (풀리아·시칠리아 등)</li><li><b>수확</b>더 익은 뒤 수확하는 경우가 많음</li><li><b>올리브</b>검게 익은 올리브, 오일 약 20%</li><li><b>맛과 향</b>대체로 부드럽고 순한 편</li></ul></div>
+ <span class="vs">vs</span>
+</div>
+</section>
+
+<section class="draft wrap">
+<div class="dl"><b>2</b><span>네 칸에 큰 숫자 하나씩. 위는 베제카, 아래 작은 회색은 남부 오일</span></div>
+<div class="d2-lg"><span class="us">BezzeccA · 토스카나</span><span class="ot">일반적인 남부 이탈리아 오일</span></div>
+<div class="d2">
+ <div class="c"><div class="k">생산 비중</div><div class="n">5%</div><div class="t">이탈리아 엑스트라 버진 중</div><div class="o"><i>80%</i><span>풀리아·시칠리아 등</span></div></div>
+ <div class="c"><div class="k">수확</div><div class="n">10월</div><div class="t">초록빛일 때 손으로</div><div class="o"><i>완숙</i><span>더 익은 뒤</span></div></div>
+ <div class="c"><div class="k">한 알에서 오일</div><div class="n">10%</div><div class="t">초록 올리브 90% 이상</div><div class="o"><i>20%</i><span>검게 익은 올리브</span></div></div>
+ <div class="c"><div class="k">맛과 향</div><div class="n">알싸</div><div class="t">풋사과·허브, 쌉싸름</div><div class="o"><i>순함</i><span>부드럽고 순한 편</span></div></div>
+</div>
+</section>
+
+<section class="draft wrap">
+<div class="dl"><b>3</b><span>초록에서 검정으로 익어 가는 올리브 띠 하나에 두 오일의 자리를 표시</span></div>
+<div class="d3">
+ <div class="pin a"><h3 class="us">BezzeccA · 토스카나</h3><p>10월, 초록빛일 때 손으로 수확 · 초록 올리브 90% 이상 · 한 알에서 오일 약 10% · 풋사과·허브 향, 알싸한 끝맛 · 이탈리아 엑스트라 버진의 5% 미만</p></div>
+ <span class="stem a"></span>
+ <div class="bar"></div>
+ <span class="dot a"></span><span class="dot b"></span>
+ <div class="ends"><span>초록 올리브</span><span>검게 익은 올리브</span></div>
+ <span class="stem b"></span>
+ <div class="pin b"><h3 class="ot">일반적인 남부 이탈리아 오일</h3><p>더 익은 뒤 수확 · 검게 익은 올리브 · 한 알에서 오일 약 20% · 부드럽고 순한 편 · 생산량의 80% 이상</p></div>
+</div>
+</section>
+
+<section class="draft wrap">
+<div class="dl"><b>4</b><span>버튼으로 두 오일을 바꿔 보는 방식. 사진과 글이 같은 자리에서 바뀌어 짧아요</span></div>
+<div class="d4" id="d4">
+ <div class="ph"><img class="a" src="img/k_harv.webp" alt=""><img class="b" src="img/rg_olive.webp" alt=""></div>
+ <div>
+  <div class="sw"><button type="button" aria-pressed="true" data-v="a">BezzeccA · 토스카나</button><button type="button" aria-pressed="false" data-v="b">일반적인 남부 이탈리아 오일</button></div>
+  <dl>
+   <dt>생산 비중</dt><dd data-a="이탈리아 엑스트라 버진의 5% 미만" data-b="80% 이상 (풀리아·시칠리아 등)">이탈리아 엑스트라 버진의 5% 미만</dd>
+   <dt>수확</dt><dd data-a="10월, 초록빛일 때 손으로 수확" data-b="더 익은 뒤 수확하는 경우가 많음">10월, 초록빛일 때 손으로 수확</dd>
+   <dt>올리브</dt><dd data-a="초록 올리브 90% 이상, 한 알에서 오일 약 10%" data-b="검게 익은 올리브, 한 알에서 오일 약 20%">초록 올리브 90% 이상, 한 알에서 오일 약 10%</dd>
+   <dt>맛과 향</dt><dd data-a="풋사과·허브 향, 쌉싸름하고 알싸한 끝맛" data-b="대체로 부드럽고 순한 편">풋사과·허브 향, 쌉싸름하고 알싸한 끝맛</dd>
+  </dl>
+  <p class="hint">위 이름을 누르면 바뀌어요.</p>
+ </div>
+</div>
+</section>
+
+<section class="draft wrap">
+<div class="dl"><b>5</b><span>한 문장으로 차이를 말하고, 아래에 근거를 한 줄로. 가장 짧아요 (문장은 예시예요)</span></div>
+<div class="d5">
+ <q>남부 이탈리아 오일이 <s>검게 익은 올리브</s>로 넉넉히 짜낼 때, BezzeccA는 <em>이탈리아의 5%도 안 되는 토스카나</em>에서 <em>10월 초록 올리브</em>를 손으로 땁니다.</q>
+ <div class="row"><span><b>오일 양</b>한 알에서 약 10% (남부 약 20%)</span><span><b>맛과 향</b>풋사과·허브, 알싸한 끝맛 (남부는 부드럽고 순한 편)</span></div>
+</div>
+</section>
+
+<script>
+(function(){var d=document.getElementById('d4');[].forEach.call(d.querySelectorAll('.sw button'),function(b){b.addEventListener('click',function(){var v=b.dataset.v;[].forEach.call(d.querySelectorAll('.sw button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});d.classList.toggle('on-b',v==='b');[].forEach.call(d.querySelectorAll('dd'),function(dd){dd.textContent=dd.dataset[v];});});});})();
+</script>
+</body>
+</html>
