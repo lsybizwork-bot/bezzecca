@@ -6,7 +6,7 @@
         {
           "type": "header",
           "key": "x-vercel-ip-country",
-          "value": "JP"
+          "value": "KR"
         }
       ],
       "missing": [
@@ -20,7 +20,7 @@
           "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|Slurp|facebookexternalhit|kakaotalk-scrap|Yeti|Daum|Lighthouse).*"
         }
       ],
-      "destination": "/ja/",
+      "destination": "https://bezzecca.vercel.app/",
       "permanent": false
     },
     {
@@ -159,7 +159,7 @@
         {
           "type": "header",
           "key": "x-vercel-ip-country",
-          "value": "KR"
+          "value": "(KR|JP)"
         }
       ],
       "destination": "/en/",
