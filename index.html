@@ -1141,6 +1141,49 @@ footer{background:#111311}
 .page[id$="-oil"] .cmp td.us .mbar{background:#c9d6cd}
 .page[id$="-oil"] .cmp td.us .mbar i{background:var(--olive)}
 .page[id$="-oil"] .cmp td:last-child .mbar i{background:#9aa39c}
+
+/* Tuscany vs south scene */
+.edcmp>.t{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.edcmp h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.25}
+.edcmp h2 .a{color:var(--olive)}
+.edcmp h2 .vs{font-family:var(--sans);font-size:.5em;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.edcmp h2 .b{color:#8d938c}
+.sc-row{padding:22px 0;border-top:1px solid var(--line)}
+.sc-row:first-of-type{margin-top:26px}
+.sc-k{margin:0 0 12px;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.sc-l{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:6px 0}
+.sc-l .sc-c{grid-column:2/-1;margin:2px 0 0;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.sc-l.us .sc-c{color:var(--ink);font-weight:600}
+.sc-tag{grid-row:span 2;align-self:start;font-size:.74rem;font-weight:700;line-height:1.35;padding-left:10px;border-left:3px solid #c3c8c2;color:#8d938c}
+.sc-l.us .sc-tag{border-left-color:var(--olive);color:var(--olive)}
+.sc-v{min-width:0}
+.sc-n{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1;color:#8d938c;min-width:2.6em;text-align:right}
+.sc-l.us .sc-n{color:var(--olive);font-size:1.6rem}
+.sc-l.txt{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}
+.sc-l.txt .sc-c{grid-column:2;margin:0}
+.sc-l.us.txt .sc-c{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--olive)}
+.trk{display:block;height:10px;border-radius:5px;background:#e6e8e4;overflow:hidden}
+.trk i{display:block;height:100%;border-radius:5px;background:#b9beb7}
+.sc-l.us .trk i{background:var(--olive)}
+.ripe{position:relative;display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#9cbf3c 0%,#6f8f2c 35%,#5b4a2f 70%,#2a2624 100%)}
+.ripe i{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #9aa39c}
+.sc-l.us .ripe i{box-shadow:0 0 0 3px var(--olive)}
+.olv{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5e5450,#2a2624)}
+.sc-l.us .olv{background:radial-gradient(circle at 35% 30%,#c3dc66,#6f8f2c)}
+@media(max-width:600px){.sc-l,.sc-l.txt{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;column-gap:10px}.sc-l.txt{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}.sc-n{font-size:1.15rem}.sc-l.us .sc-n{font-size:1.3rem}}
+/* gauges: notes sit on their marks */
+.page[id$="-oil"] .gauge.hascall .gl span{display:none}
+.page[id$="-oil"] .gauge.hascall .gs .o{visibility:hidden}
+.page[id$="-oil"] .gauge.hascall .gt{margin-top:40px}
+.page[id$="-oil"] .gcall{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--olive);line-height:1}
+.page[id$="-oil"] .gcall::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);width:1px;height:8px;background:var(--olive)}
+.page[id$="-oil"] .gcall.l{transform:translateX(-14px)}
+.page[id$="-oil"] .gcall.l::after{left:14px}
+@media(min-width:861px){.edcmp>.t{padding-right:max(40px,calc((100vw - 1120px)/2))}}
+.sc-n{width:3.2em;min-width:0}
+.edcmp,.edcmp *{box-sizing:border-box}
+.edcmp{overflow:hidden}
+.sc-n{width:4rem}
 </style>
 <noscript><style>.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -1661,6 +1704,50 @@ footer{background:#111311}
   pages('contact').forEach(function(pg){
     var h=pg.querySelector('.faqh'),f=pg.querySelector('.faq');
     if(h&&f&&!f.parentNode.classList.contains('edfaq')){var p=ph('k_arch','edtall');if(!p)return;var g=document.createElement('div');g.className='edfaq';h.parentNode.insertBefore(g,h);var t=document.createElement('div');g.appendChild(p);g.appendChild(t);t.appendChild(h);t.appendChild(f);}
+  });
+})();
+</script>
+<script>
+/* Tuscany vs south: paired lines per item; gauge notes moved onto their marks */
+(function(){
+  function t(el){if(!el)return '';var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('.mbar,.ri'),function(x){x.remove();});return c.textContent.trim();}
+  function nums(s){return (s.match(/\d+(?:\.\d+)?(?=\s*%)/g)||[]).map(Number);}
+  function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  [].forEach.call(document.querySelectorAll('.page[id$="-oil"] .tablewrap'),function(tw){
+    var tb=tw.querySelector('table');if(!tb)return;
+    var hs=tb.querySelectorAll('thead th'),us=t(hs[1]),ot=t(hs[2]);
+    var R=[].map.call(tb.querySelectorAll('tbody tr'),function(r){return {k:t(r.querySelector('th')),a:t(r.querySelector('td.us')),b:t(r.querySelector('td:last-child'))};});
+    if(R.length<4)return;
+    var p1a=nums(R[0].a)[0]||5,p1b=nums(R[0].b)[0]||80;
+    var y=nums(R[2].a),ya=y.length?y[y.length-1]:10,y2=nums(R[2].b),yb=y2.length?y2[y2.length-1]:20;
+    function line(cls,tag,vis,num,txt){return '<div class="sc-l '+cls+'"><span class="sc-tag">'+e(tag)+'</span><div class="sc-v">'+vis+'</div><b class="sc-n">'+num+'</b><p class="sc-c">'+e(txt)+'</p></div>';}
+    var h='<div class="ph rv"><img data-dup="k_harv" alt="" width="1200" height="1500" loading="lazy" decoding="async"></div><div class="t">';
+    h+='<h2 class="rv"><span class="a">'+e(us)+'</span><span class="vs">vs</span><span class="b">'+e(ot)+'</span></h2>';
+    h+='<div class="sc-row rv"><p class="sc-k">'+e(R[0].k)+'</p>'+
+      line('us',us,'<span class="trk"><i style="width:'+Math.max(p1a,2)+'%"></i></span>',p1a+'%',R[0].a)+
+      line('ot',ot,'<span class="trk"><i style="width:'+p1b+'%"></i></span>',p1b+'%',R[0].b)+'</div>';
+    h+='<div class="sc-row rv"><p class="sc-k">'+e(R[1].k)+'</p>'+
+      line('us',us,'<span class="ripe"><i style="left:12%"></i></span>','',R[1].a)+
+      line('ot',ot,'<span class="ripe"><i style="left:86%"></i></span>','',R[1].b)+'</div>';
+    var sa=Math.round(Math.sqrt(ya/yb)*34),sb=34;
+    h+='<div class="sc-row rv"><p class="sc-k">'+e(R[2].k)+'</p>'+
+      line('us',us,'<span class="olv" style="width:'+Math.round(sa*.8)+'px;height:'+sa+'px"></span>',ya+'%',R[2].a)+
+      line('ot',ot,'<span class="olv" style="width:'+Math.round(sb*.8)+'px;height:'+sb+'px"></span>',yb+'%',R[2].b)+'</div>';
+    h+='<div class="sc-row rv"><p class="sc-k">'+e(R[3].k)+'</p>'+
+      line('us txt',us,'','',R[3].a)+line('ot txt',ot,'','',R[3].b)+'</div>';
+    h+='</div>';
+    var sec=document.createElement('section');sec.className='split edcmp';sec.innerHTML=h;
+    var host=tw.closest('section');host.parentNode.insertBefore(sec,host.nextSibling);
+    tw.style.display='none';
+  });
+  /* gauges: put the value note right above its mark */
+  [].forEach.call(document.querySelectorAll('.page[id$="-oil"] .gauge'),function(g){
+    var note=g.querySelector('.gl span'),gt=g.querySelector('.gt');if(!note||!gt)return;
+    var mk=gt.querySelector('.mk'),zn=gt.querySelector('.zone'),pos=null;
+    if(mk)pos=parseFloat(mk.style.left);else if(zn)pos=parseFloat(zn.style.left)+parseFloat(zn.style.width)/2;
+    if(isNaN(pos)||pos===null)return;
+    var c=document.createElement('span');c.className='gcall';c.textContent=note.textContent.replace(/BezzeccA\s*/,'');c.style.left=pos+'%';
+    if(pos<18)c.classList.add('l');gt.appendChild(c);g.classList.add('hascall');
   });
 })();
 </script>
