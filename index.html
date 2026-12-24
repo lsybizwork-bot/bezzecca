@@ -1141,6 +1141,43 @@ footer{background:#111311}
 .page[id$="-oil"] .cmp td.us .mbar{background:#c9d6cd}
 .page[id$="-oil"] .cmp td.us .mbar i{background:var(--olive)}
 .page[id$="-oil"] .cmp td:last-child .mbar i{background:#9aa39c}
+
+/* Tuscany vs south: two photos side by side */
+.duel{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;margin-top:44px;min-height:360px}
+.dside{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:28px clamp(22px,3vw,40px) 26px;color:#fff}
+.dside>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 75%;z-index:0}
+.dside::after{content:"";position:absolute;inset:0;z-index:1}
+.dside.a::after{background:linear-gradient(0deg,rgba(16,34,22,.96) 0%,rgba(16,34,22,.86) 48%,rgba(16,34,22,.35) 78%,rgba(16,34,22,.1) 100%)}
+.dside.b::after{background:linear-gradient(0deg,rgba(22,20,19,.97) 0%,rgba(22,20,19,.88) 48%,rgba(22,20,19,.45) 78%,rgba(22,20,19,.2) 100%)}
+.dside.b>img{filter:grayscale(.85) brightness(.7)}
+.dside>*:not(img){position:relative;z-index:2}
+.dside h3{margin:0 0 12px;font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.25;color:#fff}
+.dside.a h3{color:#fff;font-size:clamp(1.45rem,2.2vw,1.8rem)}
+.dside.b h3{color:rgba(255,255,255,.7);font-size:clamp(1.1rem,1.5vw,1.3rem)}
+.dside.a dd{font-size:.98rem;font-weight:700}
+.dside.a dt{color:#cfe6a0}
+.dside dl{margin:0;display:grid;gap:0}
+.dside dl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}
+.dside dt{font-size:.76rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.62)}
+.dside dd{margin:0;font-size:.95rem;font-weight:600;line-height:1.5;color:#fff}
+.dside.b dd{font-weight:400;font-size:.88rem;color:rgba(255,255,255,.66)}
+.dside.b dt{color:rgba(255,255,255,.45)}
+.dside.b dl>div{border-top-color:rgba(255,255,255,.1)}
+.dvs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:56px;height:56px;border-radius:50%;background:var(--paper,#f4f4f1);color:var(--ink,#161916);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.2rem}
+@media(max-width:760px){
+ .duel{grid-template-columns:1fr;min-height:0}
+ .dside{min-height:300px;padding:22px 20px 20px}
+ .dside dl>div{grid-template-columns:5.6em minmax(0,1fr);gap:10px}
+ .dvs{top:300px;width:48px;height:48px;font-size:1.05rem}
+}
+/* gauges: notes sit on their marks */
+.page[id$="-oil"] .gauge.hascall .gl span{display:none}
+.page[id$="-oil"] .gauge.hascall .gs .o{visibility:hidden}
+.page[id$="-oil"] .gauge.hascall .gt{margin-top:40px}
+.page[id$="-oil"] .gcall{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--olive);line-height:1}
+.page[id$="-oil"] .gcall::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);width:1px;height:8px;background:var(--olive)}
+.page[id$="-oil"] .gcall.l{transform:translateX(-14px)}
+.page[id$="-oil"] .gcall.l::after{left:14px}
 </style>
 <noscript><style>.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -4603,6 +4640,33 @@ footer{background:#111311}
   pages('contact').forEach(function(pg){
     var h=pg.querySelector('.faqh'),f=pg.querySelector('.faq');
     if(h&&f&&!f.parentNode.classList.contains('edfaq')){var p=ph('k_arch','edtall');if(!p)return;var g=document.createElement('div');g.className='edfaq';h.parentNode.insertBefore(g,h);var t=document.createElement('div');g.appendChild(p);g.appendChild(t);t.appendChild(h);t.appendChild(f);}
+  });
+})();
+</script>
+<script>
+/* Tuscany vs south: paired lines per item; gauge notes moved onto their marks */
+(function(){
+  function t(el){if(!el)return '';var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('.mbar,.ri'),function(x){x.remove();});return c.textContent.trim();}
+  function nums(s){return (s.match(/\d+(?:\.\d+)?(?=\s*%)/g)||[]).map(Number);}
+  function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  [].forEach.call(document.querySelectorAll('.page[id$="-oil"] .tablewrap'),function(tw){
+    var tb=tw.querySelector('table');if(!tb)return;
+    var hs=tb.querySelectorAll('thead th'),us=t(hs[1]),ot=t(hs[2]);
+    var R=[].map.call(tb.querySelectorAll('tbody tr'),function(r){return {k:t(r.querySelector('th')),a:t(r.querySelector('td.us')),b:t(r.querySelector('td:last-child'))};});
+    if(R.length<2)return;
+    function side(cls,k,title,key){var h='<div class="dside '+cls+'"><img data-dup="'+k+'" alt="" loading="lazy" decoding="async"><h3>'+e(title)+'</h3><dl>';R.forEach(function(r){h+='<div><dt>'+e(r.k)+'</dt><dd>'+e(r[key])+'</dd></div>';});return h+'</dl></div>';}
+    var d=document.createElement('div');d.className='duel rv';
+    d.innerHTML=side('a','fresh',us,'a')+side('b','rg_olive',ot,'b')+'<span class="dvs" aria-hidden="true">vs</span>';
+    tw.parentNode.insertBefore(d,tw);tw.style.display='none';
+  });
+  /* gauges: put the value note right above its mark */
+  [].forEach.call(document.querySelectorAll('.page[id$="-oil"] .gauge'),function(g){
+    var note=g.querySelector('.gl span'),gt=g.querySelector('.gt');if(!note||!gt)return;
+    var mk=gt.querySelector('.mk'),zn=gt.querySelector('.zone'),pos=null;
+    if(mk)pos=parseFloat(mk.style.left);else if(zn)pos=parseFloat(zn.style.left)+parseFloat(zn.style.width)/2;
+    if(isNaN(pos)||pos===null)return;
+    var c=document.createElement('span');c.className='gcall';c.textContent=note.textContent.replace(/BezzeccA\s*/,'');c.style.left=pos+'%';
+    if(pos<18)c.classList.add('l');gt.appendChild(c);g.classList.add('hascall');
   });
 })();
 </script>
