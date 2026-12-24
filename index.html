@@ -823,14 +823,19 @@ footer .cp{grid-column:1/-1;border-top:1px solid rgba(243,239,226,.12);padding-t
 .hero h1,.page>.band:first-child h2{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.18;max-width:17ch;margin-top:0}
 .hero p,.page>.band:first-child p{margin-top:18px;max-width:46ch;font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.75}
 .hero .ctas,.page>.band:first-child .ctas{margin-top:28px;justify-content:flex-start}
-.hero .tri{margin-bottom:18px}
+.hero .tri{display:none}
+:lang(ja) .hero h1,:lang(ja) .page>.band:first-child h2,:lang(zh-Hant) .hero h1,:lang(zh-Hant) .page>.band:first-child h2,:lang(zh-Hans) .hero h1,:lang(zh-Hans) .page>.band:first-child h2{max-width:none}
+.page>.band.phero:first-child{background:#1f2a24}
+.page>.band.phero:first-child>img{left:0;width:100%}
+.page>.band.phero:first-child::after{background:linear-gradient(180deg,rgba(12,15,8,.42) 0%,rgba(12,15,8,.12) 38%,rgba(12,15,8,.3) 62%,rgba(10,13,7,.86) 100%)}
+.page>.band.phero:first-child .t{max-width:640px}
 /* Italian colours: thin rule instead of flag badges */
 .tri{height:3px;width:48px;border-radius:0;box-shadow:none}
 .tri.c{margin:20px auto 0}
 .tusfig .tri{height:3px;width:40px}
 /* buttons: one shape, flat colour, plain arrow; red only for buying */
 .btn{border-radius:6px;min-height:48px;padding:12px 22px;gap:10px;box-shadow:none!important;letter-spacing:0}
-.btn::after{content:"→";width:auto;height:auto;border-radius:0;background:none!important;font-weight:500;font-size:1.05em;line-height:1}
+.btn::after{content:"→";content:"→"/"";width:auto;height:auto;border-radius:0;background:none!important;font-weight:500;font-size:1.05em;line-height:1}
 .btn-gold,.btn-olive{background:var(--olive);color:#fff;border-color:var(--olive)}
 .btn-gold:is([href*="contact"],[href^="mailto"],[data-shopee],[href*="inpock"],[href*="shopee"]),.btn-olive:is([href^="mailto"],[data-shopee],[href*="inpock"],[href*="shopee"]){background:var(--rosso);border-color:var(--rosso)}
 .btn-ghost{background:transparent;border-color:rgba(255,255,255,.7);backdrop-filter:none;-webkit-backdrop-filter:none}
