@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bezzeccajp.vercel.app/sitemap.xml
+Sitemap: https://bezzecca.vercel.app/sitemap.xml
