@@ -1141,6 +1141,54 @@ footer{background:#111311}
 .page[id$="-oil"] .cmp td.us .mbar{background:#c9d6cd}
 .page[id$="-oil"] .cmp td.us .mbar i{background:var(--olive)}
 .page[id$="-oil"] .cmp td:last-child .mbar i{background:#9aa39c}
+
+/* comparison options (preview only) */
+.optwrap{margin-top:44px}
+.opt{margin-top:72px}.opt:first-child{margin-top:0}
+.optl{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--rosso);margin-bottom:18px}
+.opt .k{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+/* A */
+.oa-h,.oa-r{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.25fr) minmax(0,1fr);gap:0 40px;align-items:baseline}
+.oa-h{padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.oa-h b{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--muted)}
+.oa-h b.us{color:var(--olive)}
+.oa-r{padding:24px 0;border-bottom:1px solid var(--line)}
+.oa-r p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.oa-r p.us{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.4;color:var(--ink)}
+/* B */
+.ob{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:stretch}
+.ob-ph{margin:0;position:relative;overflow:hidden;border-radius:6px;min-height:420px}
+.ob-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ob-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 22px;color:#fff;font-family:var(--serif);font-size:1.5rem;background:linear-gradient(0deg,rgba(12,15,8,.7),rgba(12,15,8,0))}
+.ob-r{padding:20px 0;border-bottom:1px solid var(--line)}
+.ob-r:first-child{border-top:2px solid var(--ink)}
+.ob-r p{margin:6px 0 0}
+.ob-r p.us{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--olive)}
+.ob-r p.ot{font-size:.9rem;color:var(--muted)}
+.ob-r p.ot em{font-style:normal;font-weight:600;margin-right:10px}
+/* C */
+.oc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.oc-c{padding:22px 22px 26px;display:flex;flex-direction:column;gap:12px}
+.oc-c+.oc-c{border-left:1px solid var(--line)}
+.oc-c:first-child{padding-left:0}
+.oc-c p{margin:0}
+.oc-c p.us{font-family:var(--serif);font-size:1.3rem;line-height:1.4;color:var(--olive);flex:1}
+.oc-b{padding-top:12px;border-top:1px dashed var(--line)}
+.oc-b em{display:block;font-style:normal;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.oc-b p{font-size:.88rem;color:var(--ink2)}
+.oc-n{margin-top:14px;font-size:.8rem;color:var(--muted)}
+@media(max-width:860px){.oa-h{display:none}.oa-r{grid-template-columns:1fr;gap:6px}.ob{grid-template-columns:1fr}.ob-ph{min-height:260px}.oc{grid-template-columns:1fr 1fr}.oc-c:nth-child(3){border-left:0;padding-left:0}.oc-c:nth-child(n+3){border-top:1px solid var(--line)}}
+.oa-ph{height:clamp(180px,22vw,300px);overflow:hidden;border-radius:6px;margin-bottom:28px}
+.oa-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.oc-ph{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;margin-bottom:6px}
+.oc-ph img{width:100%;height:100%;object-fit:cover}
+.opt{padding-top:12px}
+.oa-r p.us,.ob-r p.us,.oc-c p.us{font-weight:400;letter-spacing:-.01em}
+.oc-lg{display:flex;gap:28px;align-items:baseline;margin:0 0 16px;font-size:.85rem}
+.oc-lg b{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--olive)}
+.oc-lg span{color:var(--muted)}
+.oc-lg b::before{content:"";display:inline-block;width:18px;height:2px;background:var(--olive);vertical-align:middle;margin-right:8px}
+.oc-ph{aspect-ratio:auto;height:clamp(200px,20vw,290px)}
 </style>
 <noscript><style>.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -1661,6 +1709,33 @@ footer{background:#111311}
   pages('contact').forEach(function(pg){
     var h=pg.querySelector('.faqh'),f=pg.querySelector('.faq');
     if(h&&f&&!f.parentNode.classList.contains('edfaq')){var p=ph('k_arch','edtall');if(!p)return;var g=document.createElement('div');g.className='edfaq';h.parentNode.insertBefore(g,h);var t=document.createElement('div');g.appendChild(p);g.appendChild(t);t.appendChild(h);t.appendChild(f);}
+  });
+})();
+</script>
+<script>
+/* comparison options for review (preview only) */
+(function(){
+  function t(el){if(!el)return '';var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('.mbar,.ri'),function(x){x.remove();});return c.textContent.trim();}
+  function src(k){var i=document.querySelector('img[data-k="'+k+'"]');return i?i.getAttribute('src'):'';}
+  [].forEach.call(document.querySelectorAll('.page[id$="-oil"] .tablewrap'),function(tw){
+    var tb=tw.querySelector('table');if(!tb)return;
+    var hs=tb.querySelectorAll('thead th'),us=t(hs[1]),ot=t(hs[2]);
+    var rows=[].map.call(tb.querySelectorAll('tbody tr'),function(r){return {k:t(r.querySelector('th')),a:t(r.querySelector('td.us')),b:t(r.querySelector('td:last-child'))};});
+    var h='';
+    // A: row by row, large contrast
+    h+='<div class="opt"><p class="optl">A안 · 항목마다 좌우로 크게 대비</p><div class="oa"><div class="oa-ph"><img src="'+src('k_rows')+'" alt=""></div><div class="oa-h"><span></span><b class="us">'+us+'</b><b>'+ot+'</b></div>';
+    rows.forEach(function(r){h+='<div class="oa-r"><span class="k">'+r.k+'</span><p class="us">'+r.a+'</p><p>'+r.b+'</p></div>';});
+    h+='</div></div>';
+    // B: photo-led, BezzeccA side carries the photo
+    h+='<div class="opt"><p class="optl">B안 · 사진과 함께 읽는 비교</p><div class="ob"><figure class="ob-ph"><img src="'+src('k_harv')+'" alt=""><figcaption>'+us+'</figcaption></figure><div class="ob-l">';
+    rows.forEach(function(r){h+='<div class="ob-r"><span class="k">'+r.k+'</span><p class="us">'+r.a+'</p><p class="ot"><em>'+ot+'</em>'+r.b+'</p></div>';});
+    h+='</div></div></div>';
+    // C: one column per item
+    h+='<div class="opt"><p class="optl">C안 · 항목별 네 칸</p><p class="oc-lg"><b>'+us+'</b><span>'+ot+'</span></p><div class="oc">';
+    var cp=['k_rows','ladder','crates','taste2'];rows.forEach(function(r,i){h+='<div class="oc-c"><span class="oc-ph"><img src="'+src(cp[i]||'fresh')+'" alt=""></span><span class="k">'+r.k+'</span><p class="us">'+r.a+'</p><div class="oc-b"><em>'+ot+'</em><p>'+r.b+'</p></div></div>';});
+    h+='</div></div>';
+    var w=document.createElement('div');w.className='optwrap';w.innerHTML=h;
+    tw.parentNode.insertBefore(w,tw.nextSibling);tw.style.display='none';
   });
 })();
 </script>
