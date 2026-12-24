@@ -926,6 +926,18 @@ footer .cp{grid-column:1/-1;border-top:1px solid rgba(243,239,226,.12);padding-t
 .steps h3::before{color:var(--olive2)}
 .faq summary::after{color:var(--olive2)}
 .tip{border-left-color:var(--olive2)}
+
+/* photo pairing (light) 2026-12-24: photos next to text-only blocks, original design kept */
+.edph{display:block;overflow:hidden;background:var(--paper2)}
+.edph img{width:100%;height:100%;object-fit:cover;display:block}
+.rtoc.chips a.hasph{padding:10px 16px 10px 10px}
+.rtoc.chips a.hasph .edph{flex:none;width:64px;height:64px;border-radius:4px}
+.band.edclose{min-height:clamp(380px,56vh,620px)}
+.band.edclose::after{background:rgba(12,15,8,.55)}
+.edfaq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:clamp(56px,8vw,110px)}
+.edfaq .edph{position:sticky;top:96px;aspect-ratio:4/5;border-radius:6px}
+.edfaq .faqh{margin-top:0}
+@media(max-width:860px){.edfaq{grid-template-columns:1fr}.edfaq .edph{position:static;aspect-ratio:16/9}.rtoc.chips a.hasph .edph{width:52px;height:52px}}
 </style>
 <noscript><style>.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -1423,6 +1435,25 @@ footer .cp{grid-column:1/-1;border-top:1px solid rgba(243,239,226,.12);padding-t
     <p class="cp">© BezzeccA</p>
   </div>
 </footer>
+<script>
+/* editorial photo pairing 2026-12-24: puts existing site photos beside text-only blocks */
+(function(){
+  var W={k_rows:[1200,1500],fresh:[720,900],pourv:[929,1400],ladder:[700,700],crates:[900,900],k_harv:[1200,1500],k_table:[1280,1600],forklift:[800,600],blackrow:[880,1100],k_juice:[959,1204],r_toast:[480,600],r_caprese:[543,548],r_lemon:[1000,756],r_tomato:[800,600],r_hero:[1167,1167],k_grove:[1440,1920],k_arch:[1280,1599]};
+  function ph(k,cls){if(!document.querySelector('img[data-k="'+k+'"]'))return null;var f=document.createElement('span');f.className='edph'+(cls?' '+cls:'');var i=document.createElement('img');i.setAttribute('data-dup',k);i.alt='';i.loading='lazy';i.decoding='async';if(W[k]){i.width=W[k][0];i.height=W[k][1];}f.appendChild(i);return f;}
+  function pages(n){return [].slice.call(document.querySelectorAll('.page[id$="-'+n+'"]'));}
+  /* recipe teaser: each recipe link shows its dish */
+  pages('products').forEach(function(pg){
+    [].forEach.call(pg.querySelectorAll('.rtoc.chips a'),function(a){var m=(a.getAttribute('href')||'').match(/-r-([a-z]+)$/);var p=m&&ph('r_'+m[1]);if(p){a.insertBefore(p,a.firstChild);a.classList.add('hasph');}});
+  });
+  /* closing bands: a photo behind the last call to action */
+  [['recipes','r_hero']].forEach(function(x){pages(x[0]).forEach(function(pg){var b=pg.querySelector('.band.solid');if(!b)return;var i=document.createElement('img');i.setAttribute('data-dup',x[1]);i.alt='';i.loading='lazy';i.decoding='async';b.insertBefore(i,b.firstChild);b.classList.remove('solid');b.classList.add('edclose');});});
+  /* contact: questions sit beside a photo */
+  pages('contact').forEach(function(pg){
+    var h=pg.querySelector('.faqh'),f=pg.querySelector('.faq');
+    if(h&&f&&!f.parentNode.classList.contains('edfaq')){var p=ph('k_arch','edtall');if(!p)return;var g=document.createElement('div');g.className='edfaq';h.parentNode.insertBefore(g,h);var t=document.createElement('div');g.appendChild(p);g.appendChild(t);t.appendChild(h);t.appendChild(f);}
+  });
+})();
+</script>
 <script>
 (function(){
   document.querySelectorAll('img[data-dup]').forEach(function(im){var s=document.querySelector('img[data-k="'+im.dataset.dup+'"]');if(s)im.src=s.getAttribute('src');});
